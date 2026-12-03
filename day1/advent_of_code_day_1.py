@@ -1,7 +1,6 @@
+import operator
 from collections import Counter
 from functools import reduce
-import operator
-
 
 ### Most common
 values = []
@@ -17,6 +16,5 @@ print(reduce(operator.mul, vals[0:3], 1))
 
 
 ### Least common
-
 print("Least common:")
 print(reduce(operator.mul, vals[-1:-4:-1], 1))
