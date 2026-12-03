@@ -22,7 +22,7 @@ if __name__ == "__main__":
     grid = parse_grid(input_path.read_text())
     squares = 0
     size = len(grid[0])
-
+    # Part 1
     for i, row in enumerate(grid):
         for j, col in enumerate(row):
             if not grid[i][j]:
@@ -31,5 +31,27 @@ if __name__ == "__main__":
                 if grid[i + d][j] == grid[i][j + d] == grid[i + d][j + d] == True:
                     squares += 1
     print(squares)
+
+    squares = 0
+    # Part 2
+    for i, row in enumerate(grid):
+        for j, col in enumerate(row):
+            if not grid[i][j]:
+                continue
+            for di in range(0, size):
+                if di + i >= size:
+                    break
+                for dj in range(1, size):
+                    if dj + j >= size:
+                        break
+                    try:
+                        # top right 
+                        if j - di >= 0 and i + di + dj < size and grid[i + di][j + dj] and grid[i + di + dj][j + dj - di] and grid[i + dj][j - di]:
+                            squares += 1
+                    except IndexError:
+                        continue
+        
+    print(squares)
+            
             
             
