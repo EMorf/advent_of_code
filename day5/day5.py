@@ -3,36 +3,44 @@ from itertools import product
 
 # Enable 4 digit clamping - basically, False solves part 1 while True solves part 2
 CLAMP = True
+BUTTON_PRESSES = 3 if not CLAMP else 30
 
 
-def div(input: int, parameter: int = 3):
-    return input // parameter if len(str(input // parameter)) <= 4 and CLAMP else input
+def _within_limit(val: int) -> bool:
+    if not CLAMP:
+        return True
+    return len(str(abs(val))) <= 4
 
 
-def replace(input: int, source: int, target: int = 9):
-    return int(str(input).replace(str(source), str(target)))
+def div(input: int, parameter: int = 3) -> int:
+    res = input // parameter
+    return res if _within_limit(res) else input
 
 
-def mult(input: int, parameter: int):
-    return input * parameter if len(str(input * parameter)) <= 4 and CLAMP else input
+def replace(input: int, source: int, target: int = 9) -> int:
+    res = int(str(input).replace(str(source), str(target)))
+    return res if _within_limit(res) else input
 
 
-def oct(input: int):
-    return int(f"{input:o}") if len(f"{input:o}") <= 4 and CLAMP else input
+def mult(input: int, parameter: int) -> int:
+    res = input * parameter
+    return res if _within_limit(res) else input
 
 
-def append(input: int, val: int):
-    if len(str(input)) >= 4 and CLAMP:
+def oct(input: int) -> int:
+    res = int(f"{input:o}")
+    return res if _within_limit(res) else input
+
+
+def append(input: int, val: int) -> int:
+    if CLAMP and len(str(abs(input))) >= 4:
         return input
-    if input == 0:
-        return val
-    else:
-        return int(str(input) + str(val))
+    return val if input == 0 else int(str(input) + str(val))
 
 
-def backspace(input: int):
-    input = str(input)[0:-1]
-    return int(input) if input else 0
+def backspace(input: int) -> int:
+    s = str(input)[:-1]
+    return int(s) if s and s != "-" else 0
 
 
 def test_basic():
@@ -62,7 +70,7 @@ funcs = [
 
 # Actual logic
 seen_vals = {0}
-while True:
+for i in range(0, BUTTON_PRESSES):
      newly_seen_values = set()
      for func in funcs:
          for val in seen_vals:
@@ -96,7 +104,7 @@ test_perms = list(product(funcs, repeat=3))
 
 # Actual logic
 seen_vals = {0}
-for i in range(1, 30):
+for i in range(0, BUTTON_PRESSES):
      newly_seen_values = set()
      for func in funcs:
          for val in seen_vals:
