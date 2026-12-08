@@ -39,17 +39,11 @@ if __name__ == "__main__":
             if not grid[i][j]:
                 continue
             for di in range(0, size):
-                if di + i >= size:
-                    break
                 for dj in range(1, size):
-                    if dj + j >= size:
-                        break
-                    try:
-                        # top right 
-                        if j - di >= 0 and i + di + dj < size and grid[i + di][j + dj] and grid[i + di + dj][j + dj - di] and grid[i + dj][j - di]:
-                            squares += 1
-                    except IndexError:
-                        continue
+                    # top right 
+                    if j - di >= 0 and i + di + dj < size and grid[i + di][j + dj] and grid[i + di + dj][j + dj - di] and grid[i + dj][j - di]:
+                        squares += 1
+
         
     print(squares)
             
